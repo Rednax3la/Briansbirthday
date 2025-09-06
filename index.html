@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Taicho!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Oxanium:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Chakra Petch', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        header {
+            padding: 2rem 0;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #ff0000, #ff5e00, #ffbb00, #00ff00, #00ffff, #0000ff, #ff00ff);
+            animation: rainbow 3s linear infinite;
+        }
+        
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        
+        h1 {
+            font-family: 'Oxanium', cursive;
+            font-size: 4.5rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+            background: linear-gradient(to right, #ff0000, #ff5e00, #ffbb00, #00ff00, #00ffff, #0000ff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbow-text 3s linear infinite;
+        }
+        
+        @keyframes rainbow-text {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        
+        .subtitle {
+            font-family: 'Oxanium', cursive;
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+        }
+        
+        .neighborhood {
+            font-size: 1.5rem;
+            color: #ffbb00;
+            margin-bottom: 1rem;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        @media (max-width: 900px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            padding: 2.5rem;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #ff0000, #ff5e00, #ffbb00);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-title {
+            font-family: 'Oxanium', cursive;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: #00ffff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .card-content {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: #f0f0f0;
+        }
+        
+        .card-content p {
+            margin-bottom: 1.2rem;
+        }
+        
+        .accent {
+            color: #ffbb00;
+            font-weight: bold;
+        }
+        
+        .anime-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .anime-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .anime-item {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .anime-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 187, 0, 0.5);
+        }
+        
+        .anime-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ffbb00;
+        }
+        
+        .anime-term {
+            font-family: 'Oxanium', cursive;
+            font-size: 1.2rem;
+            color: #00ffff;
+            margin-bottom: 0.5rem;
+        }
+        
+        .anime-desc {
+            font-size: 0.9rem;
+            color: #f0f0f0;
+        }
+        
+        .blessing-section {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .blessing-section::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 187, 0, 0.1) 0%, rgba(255, 187, 0, 0) 70%);
+            z-index: -1;
+        }
+        
+        .blessing-title {
+            font-family: 'Oxanium', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #ffbb00;
+            text-shadow: 0 0 10px rgba(255, 187, 0, 0.5);
+        }
+        
+        .blessing-content {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-style: italic;
+            position: relative;
+            padding: 0 2rem;
+            text-align: center;
+        }
+        
+        .blessing-content::before, .blessing-content::after {
+            content: """;
+            font-size: 3rem;
+            color: #ffbb00;
+            position: absolute;
+        }
+        
+        .blessing-content::before {
+            top: -20px;
+            left: -10px;
+        }
+        
+        .blessing-content::after {
+            bottom: -40px;
+            right: -10px;
+        }
+        
+        .signature {
+            font-family: 'Oxanium', cursive;
+            font-size: 1.8rem;
+            color: #00ffff;
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            border-radius: 50%;
+            animation: confetti-fall 5s linear infinite;
+            z-index: 1;
+        }
+        
+        @keyframes confetti-fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        footer {
+            margin-top: 3rem;
+            padding: 2rem;
+            font-size: 1.1rem;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-text {
+            color: #f0f0f0;
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .subtitle { font-size: 1.8rem; }
+            .content-grid { gap: 1.5rem; }
+            .card { padding: 1.8rem; }
+            .card-title { font-size: 1.8rem; }
+            .blessing-content { font-size: 1.2rem; }
+        }
+        
+        /* Special anime effects */
+        .ninja-star {
+            position: absolute;
+            font-size: 2rem;
+            color: #ffbb00;
+            animation: throw 5s linear infinite;
+            opacity: 0.7;
+            z-index: 1;
+        }
+        
+        @keyframes throw {
+            0% { transform: translate(-100px, 100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translate(100vw, -100px) rotate(360deg); opacity: 0; }
+        }
+        
+        .power-up {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #00ffff, transparent);
+            border-radius: 50%;
+            animation: power-up 3s ease-in-out infinite;
+            z-index: 1;
+        }
+        
+        @keyframes power-up {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(2); opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Confetti for celebration effect -->
+    <div class="confetti-container"></div>
+    
+    <!-- Anime effects -->
+    <div class="ninja-star">★</div>
+    <div class="power-up" style="top: 30%; left: 20%;"></div>
+    <div class="power-up" style="top: 60%; left: 80%;"></div>
+    <div class="power-up" style="top: 80%; left: 40%;"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Happy Birthday Taicho!</h1>
+            <div class="subtitle">Brian's Tech & Anime Celebration</div>
+            <div class="neighborhood">From all your friends at KC</div>
+        </header>
+        
+        <div class="content-grid">
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-laptop-code"></i>
+                    Tech Appreciation
+                </h2>
+                <div class="card-content">
+                    <p>Brian, your passion for technology inspires everyone around you. Whether you're coding, building, or exploring new tech frontiers, you bring innovation to our neighborhood.</p>
+                    <p>We may not know exactly what you do in the tech space, but we know you're amazing at it!</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-tv"></i>
+                    Anime Fandom
+                </h2>
+                <div class="card-content">
+                    <p>To our favorite <span class="accent">Taicho</span> (captain), your love for anime is legendary in KC. From classic series to the latest releases, your knowledge and enthusiasm are truly impressive.</p>
+                    <p>You've introduced many of us to the amazing world of Japanese animation!</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="anime-grid">
+            <div class="anime-item">
+                <div class="anime-icon">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <div class="anime-term">Bankai</div>
+                <div class="anime-desc">Release your full potential</div>
+            </div>
+            
+            <div class="anime-item">
+                <div class="anime-icon">
+                    <i class="fas fa-fist-raised"></i>
+                </div>
+                <div class="anime-term">Kamehameha</div>
+                <div class="anime-desc">Power up your dreams</div>
+            </div>
+            
+            <div class="anime-item">
+                <div class="anime-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="anime-term">Zanpakutō</div>
+                               <div class="anime-desc">Your spirit weapon</div>
+            </div>
+            
+            <div class="anime-item">
+                <div class="anime-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="anime-term">Chakra</div>
+                <div class="anime-desc">Unleash your energy</div>
+            </div>
+            
+            <div class="anime-item">
+                <div class="anime-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="anime-term">Hokage</div>
+                <div class="anime-desc">Leader of the village</div>
+            </div>
+            
+            <div class="anime-item">
+                <div class="anime-icon">
+                    <i class="fas fa-dragon"></i>
+                </div>
+                <div class="anime-term">Nakama</div>
+                <div class="anime-desc">Friends forever</div>
+            </div>
+        </div>
+        
+        <div class="blessing-section">
+            <h2 class="blessing-title">Anime Birthday Blessing</h2>
+            <p class="blessing-content">May your power level exceed 9000, your Bankai be ever strong, and your code compile on the first try. May your year be filled with epic adventures, minimal filler arcs, and the strength of a Super Saiyan when facing challenges. Remember—the power of friendship is the greatest power of all!</p>
+            
+            <div class="signature">From your nakama at KC</div>
+        </div>
+        
+        <footer>
+            <p class="footer-text">Wishing you the happiest of birthdays, Brian!</p>
+            <p class="footer-text">May your year be as awesome as the final episode of your favorite anime!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create confetti effect
+        document.addEventListener('DOMContentLoaded', function() {
+            const confettiContainer = document.querySelector('.confetti-container');
+            const colors = ['#ff0000', '#ff5e00', '#ffbb00', '#00ff00', '#00ffff', '#0000ff', '#ff00ff'];
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDelay = Math.random() * 5 + 's';
+                confetti.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                confetti.style.height = confetti.style.width;
+                confettiContainer.appendChild(confetti);
+            }
+            
+            // Create more ninja stars
+            for (let i = 0; i < 5; i++) {
+                const star = document.createElement('div');
+                star.className = 'ninja-star';
+                star.innerHTML = '★';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                star.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                star.style.fontSize = (Math.random() * 1 + 1.5) + 'rem';
+                document.body.appendChild(star);
+            }
+            
+            // Add interactive anime items
+            const animeItems = document.querySelectorAll('.anime-item');
+            animeItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    this.style.transform = 'scale(1.1)';
+                    this.style.boxShadow = '0 0 20px rgba(255, 187, 0, 0.7)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                        this.style.boxShadow = '';
+                    }, 300);
+                });
+            });
+        });
+    </script>
+</body>
+  </html>
